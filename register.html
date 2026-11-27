@@ -79,10 +79,6 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .err-msg{display:none;font-size:12px;color:var(--err);font-weight:600;margin-top:6px}
 .err-msg.show{display:block}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px}
-.row3 > .field{margin-bottom:0}
-.scale-note{display:flex;gap:7px;align-items:flex-start;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12.5px;color:var(--purple);line-height:1.6;margin-bottom:16px}
-.scale-note b{color:var(--vivid)}
 
 /* 组别选择 */
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -104,11 +100,6 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 .radio.wide{flex:1 1 200px;min-width:200px}
 .radio .box small{display:block;font-size:12px;font-weight:500;margin-top:4px;color:var(--ink-2);letter-spacing:0}
 .radio input:checked + .box small{color:var(--vivid)}
-/* 「同手机号 / 其他」这类二选一：默认不显示补充输入框 */
-.radios.pick .box{padding:9px 4px;font-size:13px}
-.field .cond{display:none;margin-top:8px}
-.field .cond.show{display:block}
-.radios.bad .box{border-color:var(--err);background:#fdf3f4}
 
 /* 复选 */
 .check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13.5px;color:var(--ink-2);line-height:1.7}
@@ -159,7 +150,6 @@ footer a{color:#fff;font-weight:600}
 
 @media(max-width:640px){
   .row2{grid-template-columns:1fr}
-  .row3{grid-template-columns:1fr;gap:17px}
   .cats{grid-template-columns:repeat(2,1fr)}
   .hero h1{font-size:22px}
   .step{padding:22px 18px}
@@ -197,7 +187,6 @@ footer a{color:#fff;font-weight:600}
     <h1>参赛队伍报名</h1>
     <p>玥动台山 2027 青少年排球邀请赛 · 面向全国青少年排球队伍开放报名</p>
     <div class="chips">
-      <span class="chip">报名截止 11 月 30 日</span>
       <span class="chip">6 个组别</span>
       <span class="chip">每组 8 队</span>
       <span class="chip">共 48 支队伍</span>
@@ -321,30 +310,15 @@ footer a{color:#fff;font-weight:600}
           </div>
         </div>
 
-        <div class="row3">
+        <div class="row2">
           <div class="field">
-            <label>微信号<span class="tip">选填</span></label>
-            <div class="radios pick" data-name="wechatChoice">
-              <label class="radio"><input type="radio" name="wechatChoice" value="phone"><span class="box">同手机号</span></label>
-              <label class="radio"><input type="radio" name="wechatChoice" value="other"><span class="box">其他</span></label>
-            </div>
-            <input type="text" id="leaderWechat" name="leaderWechat" class="cond" maxlength="30" placeholder="请填写微信号" autocomplete="off">
+            <label for="leaderWechat">微信号<span class="tip">选填</span></label>
+            <input type="text" id="leaderWechat" name="leaderWechat" maxlength="30" placeholder="便于赛后联络，可不填" autocomplete="off">
             <div class="err-msg" id="err-leaderWechat">微信号请填 2–30 个字符，且不含空格</div>
           </div>
           <div class="field">
-            <label for="leaderEmail">电子邮箱<span class="tip">选填</span></label>
-            <input type="email" id="leaderEmail" name="leaderEmail" maxlength="60" placeholder="name@example.com" autocomplete="off">
-            <div class="err-msg" id="err-leaderEmail">邮箱格式不正确</div>
-          </div>
-          <div class="field">
-            <label>主教练姓名<span class="req">*</span></label>
-            <div class="radios pick" data-name="coachChoice">
-              <label class="radio"><input type="radio" name="coachChoice" value="leader"><span class="box">与领队一样</span></label>
-              <label class="radio"><input type="radio" name="coachChoice" value="other"><span class="box">其他</span></label>
-            </div>
-            <input type="text" id="coachName" name="coachName" class="cond" maxlength="20" placeholder="请填写主教练姓名" autocomplete="off">
-            <div class="err-msg" id="err-coachChoice">请选择主教练是否与领队为同一人</div>
-            <div class="err-msg" id="err-coachName">请填写主教练姓名（至少 2 个字）</div>
+            <label for="coachName">主教练姓名<span class="tip">选填</span></label>
+            <input type="text" id="coachName" name="coachName" maxlength="20" placeholder="如与领队不同请填写" autocomplete="off">
           </div>
         </div>
       </section>
@@ -357,21 +331,11 @@ footer a{color:#fff;font-weight:600}
           <span class="hint">用于安排食宿与场地</span>
         </div>
 
-        <div class="scale-note">
-          <span>📋</span>
-          <span>按本届竞赛规程：每队可报 <b>运动员 8–14 名</b>、<b>领队 1 名</b>、<b>教练员 2 名</b>，<b>领队及教练合计 1–3 名</b>。</span>
-        </div>
-
-        <div class="row3">
+        <div class="row2">
           <div class="field">
             <label for="playerCount">运动员人数<span class="req">*</span></label>
-            <input type="number" id="playerCount" name="playerCount" min="8" max="14" value="12" inputmode="numeric">
-            <div class="err-msg" id="err-playerCount">运动员人数请填 8–14 名</div>
-          </div>
-          <div class="field">
-            <label for="coachCount">领队及教练人数<span class="req">*</span><span class="tip">含领队，1–3 名</span></label>
-            <input type="number" id="coachCount" name="coachCount" min="1" max="3" value="2" inputmode="numeric">
-            <div class="err-msg" id="err-coachCount">领队及教练合计请填 1–3 名</div>
+            <input type="number" id="playerCount" name="playerCount" min="1" value="12" inputmode="numeric">
+            <div class="err-msg" id="err-playerCount">请填写运动员人数</div>
           </div>
           <div class="field">
             <label for="staffCount">随队家属人数<span class="tip">选填</span></label>
@@ -382,23 +346,22 @@ footer a{color:#fff;font-weight:600}
         <div class="field">
           <label>参赛时间<span class="req">*</span></label>
           <div class="radios">
-            <label class="radio wide"><input type="radio" name="stayPlan" value="三天两晚"><span class="box">A 套餐：三天两晚<small>2026年12月31日 至 2027年1月2日</small></span></label>
-            <label class="radio wide"><input type="radio" name="stayPlan" value="四天三晚"><span class="box">B 套餐：四天三晚<small>2026年12月31日 至 2027年1月3日</small></span></label>
-            <label class="radio wide"><input type="radio" name="stayPlan" value="待定"><span class="box">待定<small>确定后再告知组委会</small></span></label>
+            <label class="radio wide"><input type="radio" name="stayPlan" value="四天三晚"><span class="box">四天三晚<small>2026年12月31日 至 2027年1月3日</small></span></label>
+            <label class="radio wide"><input type="radio" name="stayPlan" value="三天两晚"><span class="box">三天两晚<small>2026年12月31日 至 2027年1月2日</small></span></label>
           </div>
           <div class="err-msg" id="err-stayPlan">请选择参赛时间</div>
         </div>
 
         <div class="field">
-          <label>交通接站意向<span class="tip">需要接站请选择</span></label>
-          <div class="radios">
-            <label class="radio wide"><input type="radio" name="pickupIntent" value="不需要" checked><span class="box">不需要</span></label>
-            <label class="radio wide"><input type="radio" name="pickupIntent" value="台山站（火车站）"><span class="box">台山站（火车站）</span></label>
-            <label class="radio wide"><input type="radio" name="pickupIntent" value="台山汽车站"><span class="box">台山汽车站</span></label>
-            <label class="radio wide"><input type="radio" name="pickupIntent" value="香港口岸"><span class="box">香港口岸</span></label>
-            <label class="radio wide"><input type="radio" name="pickupIntent" value="澳门口岸"><span class="box">澳门口岸</span></label>
-            <label class="radio wide"><input type="radio" name="pickupIntent" value="珠海机场"><span class="box">珠海机场</span></label>
-          </div>
+          <label for="pickupIntent">交通接站意向</label>
+          <select id="pickupIntent" name="pickupIntent">
+            <option value="不需要">不需要</option>
+            <option value="台山站（火车站）">台山站（火车站）</option>
+            <option value="台山汽车站">台山汽车站</option>
+            <option value="香港口岸">香港口岸</option>
+            <option value="澳门口岸">澳门口岸</option>
+            <option value="珠海机场">珠海机场</option>
+          </select>
         </div>
       </section>
 
@@ -428,7 +391,7 @@ footer a{color:#fff;font-weight:600}
         <button type="submit" class="btn" id="submitBtn">提交报名</button>
         <p class="submit-note">
           提交后将生成<b>报名编号</b>，请务必保存。<br>
-          报名截止 <b>2026 年 11 月 30 日</b>；组委会将在 3 个工作日内与你确认参赛资格与后续事宜。
+          组委会将在 2 个工作日内与你确认参赛资格与后续事宜。
         </p>
       </div>
     </form>
@@ -502,6 +465,19 @@ footer a{color:#fff;font-weight:600}
     return parts.length ? parts.join('｜') : null;
   }
 
+  // 把后端的技术性报错翻成人话，别把英文错误码直接甩给报名者
+  function friendlySubmitError(j, status) {
+    var raw = String((j && (j.message || j.error)) || '');
+    var code = String((j && j.code) || '');
+    var both = raw + ' ' + code;
+    if (/InsufficientBalance|FUNCTIONS_INVOCATION_FAILED|is Unavailable|ENV_SUSPENDED|ENV_ISOLATED|SERVICE_CHARGE_OVERDUE/i.test(both)) {
+      return '线上报名系统正在维护，暂时无法接收提交，请稍后重试。';
+    }
+    if (status >= 500) return '线上报名系统暂时繁忙，请稍后重试。';
+    if (/^[A-Z0-9_]{4,}$/.test(raw)) return '线上提交暂时未成功，请用下方按钮把信息发给组委会。';
+    return raw || ('服务返回 ' + status);
+  }
+
   function submitToCloud(rec) {
     var row = {
       code: rec.code,
@@ -510,11 +486,9 @@ footer a{color:#fff;font-weight:600}
       category: rec.category,
       contact_name: rec.leaderName,
       contact_phone: rec.leaderPhone,
-      contact_email: rec.leaderEmail || null,
-      wechat: rec.leaderWechat || null,
-      head_coach: rec.coachName,
+      contact_email: rec.leaderWechat || null,
+      head_coach: rec.coachName || null,
       athletes_count: rec.playerCount ? (parseInt(rec.playerCount, 10) || null) : null,
-      coach_count: rec.coachCount ? (parseInt(rec.coachCount, 10) || 0) : 0,
       staff_count: rec.staffCount ? (parseInt(rec.staffCount, 10) || 0) : 0,
       lodging: false,
       lodging_status: rec.stayPlan,
@@ -539,17 +513,11 @@ footer a{color:#fff;font-weight:600}
       if (j.error === 'DUPLICATE_CODE' || j.code === '23505') {
         return { ok: false, msg: '该报名编号已被占用，请重新提交一次。' };
       }
-      return { ok: false, msg: j.message || j.error || ('服务返回 ' + res.status) };
+      return { ok: false, msg: friendlySubmitError(j, res.status) };
     }).catch(function () {
-      return { ok: false, msg: '网络连接失败，请重试或用下方按钮直接发送给组委会。' };
+      return { ok: false, msg: '线上报名系统暂时无法连接（可能正在维护），请用下方按钮把报名信息发给组委会。' };
     });
   }
-
-  /* 参赛套餐：库里存 value，界面显示 A/B 套餐 */
-  var STAY_TEXT = {'三天两晚': 'A 套餐：三天两晚',
-                   '四天三晚': 'B 套餐：四天三晚',
-                   '待定': '待定'};
-  function stayText(v) { return STAY_TEXT[v] || v || ''; }
 
   var form = document.getElementById('regForm');
   var done = document.getElementById('done');
@@ -562,28 +530,15 @@ footer a{color:#fff;font-weight:600}
     org:         function (v) { return v.trim().length >= 2; },
     leaderName:  function (v) { return v.trim().length >= 2; },
     leaderPhone: function (v) { return /^1[3-9]\d{9}$/.test(v.trim()); },
-    leaderEmail: function (v) { return v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); },
-    playerCount: function (v) { var n = parseInt(v, 10); return n >= 8 && n <= 14; },
-    coachCount:  function (v) { var n = parseInt(v, 10); return n >= 1 && n <= 3; }
+    leaderWechat: function (v) { v = v.trim(); return v === '' || (v.length >= 2 && v.length <= 30 && !/\s/.test(v)); },
+    playerCount: function (v) { var n = parseInt(v, 10); return n >= 1 && n <= 60; }
   };
-
-  /* 微信号、主教练姓名：由「二选一 + 补充输入」决定，故不入 RULES 自动遍历 */
-  function wechatOk(v) { v = v.trim(); return v === '' || (v.length >= 2 && v.length <= 30 && !/\s/.test(v)); }
-  function nameOk(v) { return v.trim().length >= 2; }
 
   function setErr(id, bad) {
     var box = document.getElementById('err-' + id);
     var input = document.getElementById(id);
     if (box) box.classList.toggle('show', bad);
     if (input) input.classList.toggle('bad', bad);
-  }
-
-  /* 单选组整体高亮（没有对应单一 input） */
-  function setChoiceErr(name, bad) {
-    var box = document.getElementById('err-' + name);
-    if (box) box.classList.toggle('show', bad);
-    var wrap = form.querySelector('.radios[data-name="' + name + '"]');
-    if (wrap) wrap.classList.toggle('bad', bad);
   }
 
   function validateField(id) {
@@ -618,60 +573,6 @@ footer a{color:#fff;font-weight:600}
   Array.prototype.forEach.call(stayRadios, function (r) {
     r.addEventListener('change', function () { setErr('stayPlan', false); });
   });
-
-  // 微信号：同手机号 / 其他（选「其他」才展开输入框）
-  var wechatRadios = form.querySelectorAll('input[name=wechatChoice]');
-  var wechatInput = document.getElementById('leaderWechat');
-  Array.prototype.forEach.call(wechatRadios, function (r) {
-    r.addEventListener('change', function () {
-      var isOther = this.value === 'other';
-      wechatInput.classList.toggle('show', isOther);
-      setErr('leaderWechat', false);
-      if (isOther) { wechatInput.focus(); } else { wechatInput.value = ''; }
-    });
-  });
-  wechatInput.addEventListener('blur', function () {
-    if (this.value.trim() !== '') setErr('leaderWechat', !wechatOk(this.value));
-  });
-  wechatInput.addEventListener('input', function () {
-    if (document.getElementById('err-leaderWechat').classList.contains('show')) {
-      setErr('leaderWechat', !wechatOk(this.value));
-    }
-  });
-
-  // 主教练：与领队一样 / 其他（选「其他」才展开输入框）
-  var coachRadios = form.querySelectorAll('input[name=coachChoice]');
-  var coachInput = document.getElementById('coachName');
-  Array.prototype.forEach.call(coachRadios, function (r) {
-    r.addEventListener('change', function () {
-      var isOther = this.value === 'other';
-      coachInput.classList.toggle('show', isOther);
-      setChoiceErr('coachChoice', false);
-      if (isOther) { coachInput.focus(); } else { coachInput.value = ''; setErr('coachName', false); }
-    });
-  });
-  coachInput.addEventListener('blur', function () {
-    if (this.value.trim() !== '') setErr('coachName', !nameOk(this.value));
-  });
-  coachInput.addEventListener('input', function () {
-    if (document.getElementById('err-coachName').classList.contains('show')) {
-      setErr('coachName', !nameOk(this.value));
-    }
-  });
-
-  /* 取值：把二选一还原成实际内容 */
-  function wechatValue() {
-    var c = form.querySelector('input[name=wechatChoice]:checked');
-    if (!c) return '';
-    if (c.value === 'phone') return phone.value.trim();
-    return wechatInput.value.trim();
-  }
-  function coachValue() {
-    var c = form.querySelector('input[name=coachChoice]:checked');
-    if (!c) return '';
-    if (c.value === 'leader') return document.getElementById('leaderName').value.trim();
-    return coachInput.value.trim();
-  }
 
   var agree = document.getElementById('agree');
   agree.addEventListener('change', function () {
@@ -741,20 +642,6 @@ footer a{color:#fff;font-weight:600}
     var stay = form.querySelector('input[name=stayPlan]:checked');
     if (!stay) { setErr('stayPlan', true); ok = false; }
 
-    // 微信号：选「其他」时必须填且格式合法；未选视为不提供
-    var wc = form.querySelector('input[name=wechatChoice]:checked');
-    if (wc && wc.value === 'other' && (wechatInput.value.trim() === '' || !wechatOk(wechatInput.value))) {
-      setErr('leaderWechat', true); ok = false;
-    }
-
-    // 主教练：必须二选一；选「其他」必须填姓名
-    var cc = form.querySelector('input[name=coachChoice]:checked');
-    if (!cc) {
-      setChoiceErr('coachChoice', true); ok = false;
-    } else if (cc.value === 'other' && !nameOk(coachInput.value)) {
-      setErr('coachName', true); ok = false;
-    }
-
     if (!agree.checked) {
       document.getElementById('err-agree').classList.add('show');
       ok = false;
@@ -775,16 +662,12 @@ footer a{color:#fff;font-weight:600}
       category: cat.value,
       leaderName: document.getElementById('leaderName').value.trim(),
       leaderPhone: phone.value.trim(),
-      leaderWechat: wechatValue(),
-      leaderWechatMode: wc ? wc.value : '',
-      leaderEmail: document.getElementById('leaderEmail').value.trim(),
-      coachName: coachValue(),
-      coachMode: cc ? cc.value : '',
+      leaderWechat: document.getElementById('leaderWechat').value.trim(),
+      coachName: document.getElementById('coachName').value.trim(),
       playerCount: document.getElementById('playerCount').value,
-      coachCount: document.getElementById('coachCount').value,
       staffCount: document.getElementById('staffCount').value || '0',
       stayPlan: stay.value,
-      pickupIntent: (form.querySelector('input[name=pickupIntent]:checked') || {}).value || '不需要',
+      pickupIntent: document.getElementById('pickupIntent').value,
       remark: document.getElementById('remark').value.trim(),
       date: d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes())
     };
@@ -828,7 +711,7 @@ footer a{color:#fff;font-weight:600}
       ico.textContent = '✓';
       state.className = 'cloud-state ok';
       state.innerHTML = '<b>已登记入组委会报名系统。</b>请留存编号 <b>' + escapeHtml(rec.code) +
-        '</b>，3 个工作日内组委会将与你确认参赛资格。';
+        '</b>，2 个工作日内组委会将与你确认参赛资格。';
       state.style.display = 'block';
       document.getElementById('nextTip').textContent = '报名已进入组委会系统，无需再转发';
       document.getElementById('btnRetry').style.display = 'none';
@@ -849,14 +732,12 @@ footer a{color:#fff;font-weight:600}
       ['所属单位', rec.org],
       ['参赛组别', rec.category],
       ['领队', rec.leaderName + ' · ' + rec.leaderPhone],
-      ['微信号', rec.leaderWechat ? rec.leaderWechat + (rec.leaderWechatMode === 'phone' ? '（同手机号）' : '') : '未填写'],
-      ['电子邮箱', rec.leaderEmail || '未填写'],
-      ['运动员人数', rec.playerCount + ' 人'],
-      ['领队及教练', rec.coachCount + ' 人（含领队）' + (rec.staffCount !== '0' ? '；随队家属 ' + rec.staffCount + ' 人' : '')],
-      ['参赛时间', stayText(rec.stayPlan)],
+      ['微信号', rec.leaderWechat || '未填写'],
+      ['运动员人数', rec.playerCount + ' 人' + (rec.staffCount !== '0' ? '（随队家属 ' + rec.staffCount + ' 人）' : '')],
+      ['参赛时间', rec.stayPlan],
       ['交通接站', rec.pickupIntent || '不需要']
     ];
-    if (rec.coachName) rows.splice(4, 0, ['主教练', rec.coachName + (rec.coachMode === 'leader' ? '（与领队相同）' : '')]);
+    if (rec.coachName) rows.splice(4, 0, ['主教练', rec.coachName]);
     if (rec.remark) rows.push(['备注', rec.remark]);
     rows.push(['提交时间', rec.date]);
 
@@ -886,14 +767,12 @@ footer a{color:#fff;font-weight:600}
     L.push('');
     L.push('领队姓名：' + r.leaderName);
     L.push('领队手机：' + r.leaderPhone);
-    L.push('微信号：' + (r.leaderWechat ? r.leaderWechat + (r.leaderWechatMode === 'phone' ? '（同手机号）' : '') : '未填写'));
-    L.push('电子邮箱：' + (r.leaderEmail || '未填写'));
-    if (r.coachName) L.push('主教练：' + r.coachName + (r.coachMode === 'leader' ? '（与领队相同）' : ''));
+    L.push('微信号：' + (r.leaderWechat || '未填写'));
+    if (r.coachName) L.push('主教练：' + r.coachName);
     L.push('');
     L.push('运动员人数：' + r.playerCount + ' 人');
-    L.push('领队及教练人数：' + r.coachCount + ' 人（含领队）');
     L.push('随队家属：' + r.staffCount + ' 人');
-    L.push('参赛时间：' + stayText(r.stayPlan));
+    L.push('参赛时间：' + r.stayPlan);
     L.push('交通接站：' + (r.pickupIntent || '不需要'));
     if (r.remark) L.push('备注：' + r.remark);
     L.push('');
@@ -958,11 +837,7 @@ footer a{color:#fff;font-weight:600}
   document.getElementById('btnAgain').addEventListener('click', function () {
     form.reset();
     document.getElementById('playerCount').value = 12;
-    document.getElementById('coachCount').value = 2;
     document.getElementById('staffCount').value = 0;
-    wechatInput.classList.remove('show');
-    coachInput.classList.remove('show');
-    Array.prototype.forEach.call(form.querySelectorAll('.radios.pick'), function (e) { e.classList.remove('bad'); });
     Array.prototype.forEach.call(document.querySelectorAll('.err-msg'), function (e) { e.classList.remove('show'); });
     Array.prototype.forEach.call(document.querySelectorAll('.bad'), function (e) { e.classList.remove('bad'); });
     done.style.display = 'none';
